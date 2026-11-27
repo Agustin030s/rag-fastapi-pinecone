@@ -1,0 +1,1845 @@
+{
+  "fecha": "2026-11-27T15:47:12+00:00",
+  "config": {
+    "k": 5,
+    "index_name": "rag-fastapi",
+    "namespace": "fastapi-docs-voyage",
+    "embedding_provider": "voyage",
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "weights_bm25_vector": [
+      0.5,
+      0.5
+    ],
+    "juez": "claude-haiku-5-5",
+    "hybrid_degradado_a_bm25": false
+  },
+  "resumen": {
+    "vector": {
+      "recall": 1.0,
+      "recall_clasico": 0.9,
+      "precision_golden": 0.72,
+      "precision_juez": 0.6599999999999999,
+      "mrr": 0.8533333333333333
+    },
+    "bm25": {
+      "recall": 0.7,
+      "recall_clasico": 0.6333333333333333,
+      "precision_golden": 0.36,
+      "precision_juez": 0.27999999999999997,
+      "mrr": 0.5666666666666667
+    },
+    "hybrid": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.52,
+      "precision_juez": 0.44000000000000006,
+      "mrr": 0.7333333333333333
+    }
+  },
+  "resumen_por_tipo": {
+    "vector": {
+      "conceptual": {
+        "recall": 1.0,
+        "recall_clasico": 0.75,
+        "precision_golden": 0.6,
+        "precision_juez": 0.8,
+        "mrr": 0.6333333333333333
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "precision_juez": 0.7,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.7,
+        "precision_juez": 0.5,
+        "mrr": 1.0
+      }
+    },
+    "bm25": {
+      "conceptual": {
+        "recall": 0.75,
+        "recall_clasico": 0.5833333333333334,
+        "precision_golden": 0.35000000000000003,
+        "precision_juez": 0.35,
+        "mrr": 0.41666666666666663
+      },
+      "parafraseada": {
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "precision_juez": 0.0,
+        "mrr": 0.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.55,
+        "precision_juez": 0.35000000000000003,
+        "mrr": 1.0
+      }
+    },
+    "hybrid": {
+      "conceptual": {
+        "recall": 0.75,
+        "recall_clasico": 0.5833333333333334,
+        "precision_golden": 0.4,
+        "precision_juez": 0.5,
+        "mrr": 0.5833333333333334
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "precision_juez": 0.30000000000000004,
+        "mrr": 0.5
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.7,
+        "precision_juez": 0.45,
+        "mrr": 1.0
+      }
+    }
+  },
+  "errores": {},
+  "preguntas": {
+    "vector": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica que tokenUrl indica la URL que el cliente usa para enviar username y password y obtener un token, y que se usa en OpenAPI y la documentación interactiva."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que tokenUrl=\"token\" es la URL a la que el frontend envía username y password para obtener el token, lo que responde directamente la pregunta aunque no detalle todo el parámetro."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre OAuth2PasswordRequestForm y menciona OAuth2PasswordBearer solo como esquema de seguridad, sin explicar para qué sirve el parámetro tokenUrl."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre añadir scopes al token JWT en la operación de token, pero no explica para qué sirve el parámetro tokenUrl de OAuth2PasswordBearer."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el formato de la respuesta del endpoint token (token_type y access_token), pero no explica para qué sirve el parámetro tokenUrl de OAuth2PasswordBearer."
+          }
+        ]
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Create a task function"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "Explica cómo usar el método .add_task() de BackgroundTasks con su función de tarea y argumentos, que es exactamente el mecanismo necesario para enviar una notificación por email en segundo plano."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo crear la función de tarea en segundo plano (simulando el envío de un correo), que es un paso necesario para usar BackgroundTasks y add_task, aunque no muestra la llamada a add_task en sí."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento introduce Background Tasks y el caso de uso de notificaciones por email en segundo plano, aunque no muestra BackgroundTasks ni add_task en código."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo habla de cuándo usar BackgroundTasks frente a Celery y menciona el envío de email como ejemplo, pero no explica cómo usar BackgroundTasks ni add_task."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo trata de inyectar BackgroundTasks en dependencias y escribir logs, sin mostrar cómo usar add_task ni cómo enviar un correo electrónico."
+          }
+        ]
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/path-operation-configuration.md",
+            "section": "Path Operation Configuration > Response Status Code"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento muestra que una HTTPException con 404 devuelve un detail 'Item not found' y explica que detail puede ser cualquier valor convertible a JSON, lo que responde parcialmente cómo usar status_code 404 con un detail personalizado."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que HTTPException se lanza con raise y menciona el caso de un 404, aunque no muestra el parámetro detail ni el código completo."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre RequestValidationError y la diferencia entre HTTPException de FastAPI y Starlette, pero no muestra cómo lanzar un HTTPException con status_code 404 y detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que se puede lanzar HTTPException desde dependencias con yield, sin mostrar cómo usar status_code 404 ni un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre cómo definir el status_code de la respuesta de una path operation, pero no menciona HTTPException ni cómo lanzar un error con detail personalizado."
+          }
+        ]
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "advanced/json-base64-bytes.md",
+            "section": "JSON with Bytes as Base64 > Base64 vs Files"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento enumera directamente las ventajas de UploadFile frente a bytes: no requiere File() en el valor por defecto, usa archivos spooled que no consumen toda la memoria, expone metadatos, interfaz async y un objeto SpooledTemporaryFile."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento menciona UploadFile solo indirectamente (sugiere usar Request Files) pero no explica ninguna ventaja de UploadFile frente a bytes; solo habla de las limitaciones de base64 en JSON."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que con bytes el contenido se guarda completo en memoria y que hay casos en los que conviene UploadFile, aunque no detalla todas las ventajas."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento describe los atributos (filename, content_type, file como SpooledTemporaryFile) y métodos async de UploadFile, que son ventajas frente a bytes, aunque no compara explícitamente con bytes."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo explica que se pueden subir varios archivos declarando listas de bytes o UploadFile, sin comparar las ventajas de UploadFile frente a bytes."
+          }
+        ]
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/strict-content-type.md",
+            "section": "Strict Content-Type Checking"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-fields.md",
+            "section": "Body - Fields"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.6666666666666666,
+        "precision_golden": 0.4,
+        "mrr": 0.3333333333333333,
+        "precision_juez": 0.8,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre la verificación estricta del header Content-Type para parsear cuerpos JSON, no explica cómo validar el cuerpo de una petición con modelos Pydantic ni otros mecanismos de validación; solo menciona el mismo tema de forma tangencial."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo usar Body para declarar valores en el cuerpo de la petición y menciona que FastAPI valida los datos, aunque no detalla el proceso completo de validación de un body."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que al declarar un tipo en el body FastAPI valida los datos y devuelve errores claros si son inválidos, lo que responde en parte cómo validar el body de una petición."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que se pueden declarar validaciones en el cuerpo (Body) y en modelos Pydantic usando Field, lo que responde parcialmente cómo validar el body de una petición."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento indica que FastAPI valida el cuerpo de la petición y documenta su esquema al declarar parámetros de cuerpo, lo que responde parcialmente a cómo validar el body, aunque sin mostrar el mecanismo concreto."
+          }
+        ]
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Add dependencies to the path operation decorator"
+          },
+          {
+            "source": "tutorial/dependencies/sub-dependencies.md",
+            "section": "Sub-dependencies > Use the dependency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.2,
+        "mrr": 0.2,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que más adelante se aprenderá a declarar dependencias para grupos de path operations, sin explicar cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que más adelante se aprenderá a declarar dependencias para un grupo de path operations, sin explicar cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que una dependencia puede declararse en el decorador de la path operation mediante una lista `dependencies`, en lugar de como parámetro con `Depends`, lo que responde directamente a la pregunta aunque no muestre el código completo."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que el decorador de la operación de ruta acepta un argumento `dependencies` que es una lista de `Depends()`, lo que responde directamente cómo declarar una dependencia para una operación de ruta."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra cómo se usa una dependencia en una función de path operation (declarándola allí) y explica la resolución de sub-dependencias, lo que ayuda parcialmente a responder cómo declarar una dependencia para una path operation."
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Testing: extended example > Extended FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0,
+        "precision_juez": 1.0,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento indica que las pruebas se hacen con el TestClient de Starlette basado en HTTPX y pytest, lo que responde directamente a cómo escribir tests, aunque sin un ejemplo completo."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo escribir pruebas con TestClient y pytest (funciones test_, asserts, uso de def y llamadas sin await), lo que responde directamente a cómo testear una aplicación FastAPI."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento forma parte de la guía de pruebas de FastAPI y describe la estructura de archivos y las operaciones que se probarían, aunque no explica cómo escribir las pruebas en sí."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento trata sobre escribir pruebas para aplicaciones FastAPI con funciones async, lo que responde parcialmente a la pregunta sobre cómo escribir tests, aunque no muestra el método básico con TestClient."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra la estructura de archivos de la app (main.py con la app FastAPI), que es un paso previo necesario para organizar y escribir tests, aunque no explica cómo escribirlos."
+          }
+        ]
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.8,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "Muestra la estructura de archivos de una aplicación grande dividida en paquetes y módulos, y explica cómo importar código entre archivos, lo que responde directamente a cómo dividirla en varios archivos."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra la estructura de archivos y subpaquetes de una aplicación grande dividida en módulos, lo que responde directamente cómo separar la aplicación en varios archivos."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento introduce la forma de estructurar una aplicación grande en varios archivos mediante la herramienta de FastAPI (APIRouter), aunque no muestra los pasos concretos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona de pasada que la estructura de aplicaciones grandes en varios archivos se explica en otra sección, sin dar información sobre cómo dividirla; es una referencia tangencial al tema de dependencias."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra el archivo app/main.py como punto de entrada que une los módulos de una aplicación dividida en varios archivos, lo cual ayuda parcialmente a responder cómo separar una aplicación grande en múltiples archivos."
+          }
+        ]
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica el mecanismo CORS (preflight OPTIONS y lista de orígenes permitidos en el backend), que es directamente relevante para saber qué configurar, aunque no muestra el código de CORSMiddleware."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo define CORS y el escenario de origen distinto, pero no indica qué configurar (como CORSMiddleware o allow_origins), así que no ayuda a responder la pregunta."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo trata del comodín '*' en allow_origins y sus limitaciones con credenciales, sin explicar qué configurar para que un frontend en otro dominio deje de ser bloqueado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo define qué es un origen (protocolo, dominio y puerto) sin explicar cómo configurar CORS en FastAPI para permitir al frontend React acceder al backend."
+          },
+          {
+            "util": true,
+            "motivo": "Explica cómo configurar CORSMiddleware en FastAPI con allow_origins para permitir el dominio del frontend, que es exactamente lo que la pregunta necesita."
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Lifespan"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0,
+        "precision_juez": 1.0,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica los eventos de lifespan que se ejecutan una vez al arrancar y otra al apagar la aplicación, que es exactamente lo que pregunta el usuario."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica el evento 'startup' para ejecutar código antes de que la aplicación arranque, lo que responde parcialmente la pregunta, aunque no cubre el código de cierre (shutdown) ni menciona el lifespan como método preferido."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento indica que el código de inicio y cierre debe ir en el `lifespan`, que es la respuesta a dónde poner lógica de arranque y parada, aunque no muestra el ejemplo completo."
+          },
+          {
+            "util": true,
+            "motivo": "Describe los manejadores de startup y shutdown que se ejecutan al arrancar y al apagar la app, aunque el fragmento indica que es un método deprecado y que el recomendado es el parámetro lifespan."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que el código de inicio va antes del yield en la función lifespan del parámetro lifespan de FastAPI, y el código de cierre después del yield, respondiendo dónde colocarlo."
+          }
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          },
+          {
+            "source": "advanced/custom-response.md",
+            "section": "Custom Response - HTML, Stream, File, others > Available responses > RedirectResponse"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0,
+        "precision_juez": 0.2,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica que tokenUrl indica la URL que el cliente usa para enviar username y password y obtener un token, y que se usa en OpenAPI y la documentación interactiva."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento explica cómo usar oauth2_scheme con Depends y la herencia de SecurityBase, pero no menciona el parámetro tokenUrl ni su propósito."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre OAuth2PasswordRequestForm y menciona OAuth2PasswordBearer solo como esquema de seguridad, sin explicar para qué sirve el parámetro tokenUrl."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre cómo FastAPI distingue parámetros de path, query y body, no menciona OAuth2PasswordBearer ni el parámetro tokenUrl."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre RedirectResponse y códigos de estado de redirección, sin relación con el parámetro tokenUrl de OAuth2PasswordBearer."
+          }
+        ]
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/request-form-models.md",
+            "section": "Form Models > Combine Unions of Form Models"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "Explica cómo usar el método .add_task() de BackgroundTasks con su función de tarea y argumentos, que es exactamente el mecanismo necesario para enviar una notificación por email en segundo plano."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre uniones de modelos de formulario y validación de campos, sin mencionar BackgroundTasks, add_task ni cómo enviar notificaciones por correo en segundo plano; solo comparte el término 'email' en un ejemplo de datos."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento introduce Background Tasks y el caso de uso de notificaciones por email en segundo plano, aunque no muestra BackgroundTasks ni add_task en código."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo habla de cuándo usar BackgroundTasks frente a Celery y menciona el envío de email como ejemplo, pero no explica cómo usar BackgroundTasks ni add_task."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo trata de inyectar BackgroundTasks en dependencias y escribir logs, sin mostrar cómo usar add_task ni cómo enviar un correo electrónico."
+          }
+        ]
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "advanced/additional-responses.md",
+            "section": "Additional Responses in OpenAPI > Combining information"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica que HTTPException se lanza con raise y menciona el caso de un 404, aunque no muestra el parámetro detail ni el código completo."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que se puede lanzar HTTPException desde dependencias con yield, sin mostrar cómo usar status_code 404 ni un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre re-lanzar excepciones en dependencias con yield, no explica cómo lanzar HTTPException con status_code 404 y un detail personalizado."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra que una HTTPException con 404 devuelve un detail 'Item not found' y explica que detail puede ser cualquier valor convertible a JSON, lo que responde parcialmente cómo usar status_code 404 con un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata de combinar respuestas adicionales en OpenAPI con el parámetro responses, no de cómo lanzar HTTPException con status_code 404 y un detail personalizado."
+          }
+        ]
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "advanced/request-body-limits.md",
+            "section": "Request Body Limits > What counts toward the limit?"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento enumera directamente las ventajas de UploadFile frente a bytes: no requiere File() en el valor por defecto, usa archivos spooled que no consumen toda la memoria, expone metadatos, interfaz async y un objeto SpooledTemporaryFile."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo explica que se pueden subir varios archivos declarando listas de bytes o UploadFile, sin comparar las ventajas de UploadFile frente a bytes."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento describe los atributos (filename, content_type, file como SpooledTemporaryFile) y métodos async de UploadFile, que son ventajas frente a bytes, aunque no compara explícitamente con bytes."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre los límites del cuerpo de la petición y solo menciona de pasada que UploadFile puede pasar de memoria a disco, sin comparar sus ventajas frente a bytes."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que se pueden declarar archivos como bytes o UploadFile, pero no explica las ventajas de UploadFile sobre bytes."
+          }
+        ]
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "advanced/path-operation-advanced-configuration.md",
+            "section": "Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI path operation schema"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.4,
+        "mrr": 0.3333333333333333,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento indica que FastAPI valida el cuerpo de la petición y documenta su esquema al declarar parámetros de cuerpo, lo que responde parcialmente a cómo validar el body, aunque sin mostrar el mecanismo concreto."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata de añadir esquemas OpenAPI personalizados con openapi_extra y leer el body como bytes, pero no explica cómo validar el body de una petición con Pydantic ni con declaraciones de FastAPI."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que al declarar un tipo en el body FastAPI valida los datos y devuelve errores claros si son inválidos, lo que responde en parte cómo validar el body de una petición."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo usar Body para declarar valores en el cuerpo de la petición y menciona que FastAPI valida los datos, aunque no detalla el proceso completo de validación de un body."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento explica que los modelos Pydantic se toman del cuerpo de la petición, pero no muestra cómo validar el cuerpo ni las reglas de validación."
+          }
+        ]
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > More details about SecurityScopes"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0,
+        "precision_juez": 0.0,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre scopes de OAuth2 y cómo se propagan en el árbol de dependencias, pero no explica cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el alcance (scope) de sub-dependencias con yield, no explica cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre cómo declarar BackgroundTasks como parámetro en dependencias, no explica cómo declarar una dependencia para una path operation (Depends), aunque mencione la inyección de dependencias."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre SecurityScopes y cómo se acumulan los scopes en el árbol de dependencias, pero no explica cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el ámbito de salida (scope) de dependencias con yield, no explica cómo declarar una dependencia en una path operation con Depends."
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Run the app"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento trata sobre escribir pruebas para aplicaciones FastAPI con funciones async, lo que responde parcialmente a la pregunta sobre cómo escribir tests, aunque no muestra el método básico con TestClient."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo escribir pruebas con TestClient y pytest (funciones test_, asserts, uso de def y llamadas sin await), lo que responde directamente a cómo testear una aplicación FastAPI."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo probar la aplicación con HTTPX y pytest en tests asíncronos, lo que responde parcialmente a cómo escribir tests en FastAPI."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata solo de llamar funciones async dentro de tests asíncronos y de un error de event loop, sin explicar cómo escribir tests para la aplicación FastAPI en general."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre ejecutar la app y verla en OpenTelemetry, sin ninguna información sobre cómo escribir tests para una aplicación FastAPI."
+          }
+        ]
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/stream-data.md",
+            "section": "Stream Data > Use Cases"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 0.3333333333333333,
+        "precision_juez": 0.2,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre streaming de datos (strings, archivos binarios, video y audio) y no menciona cómo dividir una aplicación grande en múltiples archivos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el parámetro UploadFile para subir archivos, sin relación con cómo dividir una aplicación grande en múltiples archivos."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento introduce la forma de estructurar una aplicación grande en varios archivos mediante la herramienta de FastAPI (APIRouter), aunque no muestra los pasos concretos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre declarar parámetros File y Form en operaciones de ruta, no sobre dividir una aplicación grande en múltiples archivos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona de pasada que la estructura de aplicaciones grandes en varios archivos se explica en otra sección, sin dar información sobre cómo dividirla; es una referencia tangencial al tema de dependencias."
+          }
+        ]
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Run the app"
+          },
+          {
+            "source": "tutorial/first-steps.md",
+            "section": "First Steps > Configure the app entrypoint in pyproject.toml"
+          },
+          {
+            "source": "advanced/templates.md",
+            "section": "Templates > Writing templates > URL paths in templates"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0,
+        "precision_juez": 0.0,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre autenticación con OAuth2 entre frontend y backend en distintos dominios, pero no menciona CORS ni cómo configurar el middleware para permitir orígenes cruzados, que es lo que resuelve el bloqueo del navegador."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata de configurar OpenTelemetry para enviar telemetría a un servicio de monitoreo, no de CORS ni de permitir peticiones desde otro dominio del frontend React."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre ejecutar la app y ver trazas de OpenTelemetry; no menciona CORS ni configuración de orígenes permitidos para un frontend en otro dominio."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre configurar el entrypoint de la app en pyproject.toml, sin mencionar CORS, orígenes cruzados ni cómo permitir que un frontend en otro dominio llame al backend."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el atributo .path de Jinja2 para enlaces en plantillas, no sobre CORS ni sobre cómo permitir peticiones desde otro dominio al backend."
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          },
+          {
+            "source": "advanced/security/http-basic-auth.md",
+            "section": "HTTP Basic Auth > Check the username > Timing Attacks"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0,
+        "precision_juez": 0.0,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre tareas en segundo plano tras la respuesta, no sobre código de arranque y apagado del servidor (lifespan/eventos startup y shutdown)."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre middleware que se ejecuta antes y después de cada request/response, no sobre código que corre una vez al arrancar o detener el servidor (lifespan events)."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre pasar configuraciones como variables de entorno al ejecutar el servidor, no sobre lifespan ni código de arranque y apagado (startup/shutdown)."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre limitar la concurrencia de dependencias con max_concurrency, no sobre código de arranque y apagado del servidor (lifespan events)."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre ataques de temporización y secrets.compare_digest() en HTTP Basic Auth; no menciona eventos de arranque o apagado del servidor ni lifespan/startup/shutdown."
+          }
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica que tokenUrl indica la URL que el cliente usa para enviar username y password y obtener un token, y que se usa en OpenAPI y la documentación interactiva."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre OAuth2PasswordRequestForm y menciona OAuth2PasswordBearer solo como esquema de seguridad, sin explicar para qué sirve el parámetro tokenUrl."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento explica cómo usar oauth2_scheme con Depends y la herencia de SecurityBase, pero no menciona el parámetro tokenUrl ni su propósito."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que tokenUrl=\"token\" es la URL a la que el frontend envía username y password para obtener el token, lo que responde directamente la pregunta aunque no detalle todo el parámetro."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre cómo FastAPI distingue parámetros de path, query y body, no menciona OAuth2PasswordBearer ni el parámetro tokenUrl."
+          }
+        ]
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/request-form-models.md",
+            "section": "Form Models > Combine Unions of Form Models"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "Explica cómo usar el método .add_task() de BackgroundTasks con su función de tarea y argumentos, que es exactamente el mecanismo necesario para enviar una notificación por email en segundo plano."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento introduce Background Tasks y el caso de uso de notificaciones por email en segundo plano, aunque no muestra BackgroundTasks ni add_task en código."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo habla de cuándo usar BackgroundTasks frente a Celery y menciona el envío de email como ejemplo, pero no explica cómo usar BackgroundTasks ni add_task."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo trata de inyectar BackgroundTasks en dependencias y escribir logs, sin mostrar cómo usar add_task ni cómo enviar un correo electrónico."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre uniones de modelos de formulario y validación de campos, sin mencionar BackgroundTasks, add_task ni cómo enviar notificaciones por correo en segundo plano; solo comparte el término 'email' en un ejemplo de datos."
+          }
+        ]
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica que HTTPException se lanza con raise y menciona el caso de un 404, aunque no muestra el parámetro detail ni el código completo."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento muestra que una HTTPException con 404 devuelve un detail 'Item not found' y explica que detail puede ser cualquier valor convertible a JSON, lo que responde parcialmente cómo usar status_code 404 con un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que se puede lanzar HTTPException desde dependencias con yield, sin mostrar cómo usar status_code 404 ni un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre re-lanzar excepciones en dependencias con yield, no explica cómo lanzar HTTPException con status_code 404 y un detail personalizado."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre RequestValidationError y la diferencia entre HTTPException de FastAPI y Starlette, pero no muestra cómo lanzar un HTTPException con status_code 404 y detail personalizado."
+          }
+        ]
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "advanced/json-base64-bytes.md",
+            "section": "JSON with Bytes as Base64 > Base64 vs Files"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento enumera directamente las ventajas de UploadFile frente a bytes: no requiere File() en el valor por defecto, usa archivos spooled que no consumen toda la memoria, expone metadatos, interfaz async y un objeto SpooledTemporaryFile."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo explica que se pueden subir varios archivos declarando listas de bytes o UploadFile, sin comparar las ventajas de UploadFile frente a bytes."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento describe los atributos (filename, content_type, file como SpooledTemporaryFile) y métodos async de UploadFile, que son ventajas frente a bytes, aunque no compara explícitamente con bytes."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento menciona UploadFile solo indirectamente (sugiere usar Request Files) pero no explica ninguna ventaja de UploadFile frente a bytes; solo habla de las limitaciones de base64 en JSON."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que con bytes el contenido se guarda completo en memoria y que hay casos en los que conviene UploadFile, aunque no detalla todas las ventajas."
+          }
+        ]
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "advanced/strict-content-type.md",
+            "section": "Strict Content-Type Checking"
+          },
+          {
+            "source": "advanced/path-operation-advanced-configuration.md",
+            "section": "Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI path operation schema"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.2,
+        "mrr": 0.3333333333333333,
+        "precision_juez": 0.6,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento indica que FastAPI valida el cuerpo de la petición y documenta su esquema al declarar parámetros de cuerpo, lo que responde parcialmente a cómo validar el body, aunque sin mostrar el mecanismo concreto."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo usar Body para declarar valores en el cuerpo de la petición y menciona que FastAPI valida los datos, aunque no detalla el proceso completo de validación de un body."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica que al declarar un tipo en el body FastAPI valida los datos y devuelve errores claros si son inválidos, lo que responde en parte cómo validar el body de una petición."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre la verificación estricta del header Content-Type para parsear cuerpos JSON, no explica cómo validar el cuerpo de una petición con modelos Pydantic ni otros mecanismos de validación; solo menciona el mismo tema de forma tangencial."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata de añadir esquemas OpenAPI personalizados con openapi_extra y leer el body como bytes, pero no explica cómo validar el body de una petición con Pydantic ni con declaraciones de FastAPI."
+          }
+        ]
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0,
+        "precision_juez": 0.0,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre scopes de OAuth2 y cómo se propagan en el árbol de dependencias, pero no explica cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que más adelante se aprenderá a declarar dependencias para grupos de path operations, sin explicar cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el alcance (scope) de sub-dependencias con yield, no explica cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona que más adelante se aprenderá a declarar dependencias para un grupo de path operations, sin explicar cómo declarar una dependencia para una path operation."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre cómo declarar BackgroundTasks como parámetro en dependencias, no explica cómo declarar una dependencia para una path operation (Depends), aunque mencione la inyección de dependencias."
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Testing: extended example > Extended FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0,
+        "precision_juez": 1.0,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo escribir pruebas con TestClient y pytest (funciones test_, asserts, uso de def y llamadas sin await), lo que responde directamente a cómo testear una aplicación FastAPI."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento trata sobre escribir pruebas para aplicaciones FastAPI con funciones async, lo que responde parcialmente a la pregunta sobre cómo escribir tests, aunque no muestra el método básico con TestClient."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento indica que las pruebas se hacen con el TestClient de Starlette basado en HTTPX y pytest, lo que responde directamente a cómo escribir tests, aunque sin un ejemplo completo."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica cómo probar la aplicación con HTTPX y pytest en tests asíncronos, lo que responde parcialmente a cómo escribir tests en FastAPI."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento forma parte de la guía de pruebas de FastAPI y describe la estructura de archivos y las operaciones que se probarían, aunque no explica cómo escribir las pruebas en sí."
+          }
+        ]
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "advanced/stream-data.md",
+            "section": "Stream Data > Use Cases"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": true,
+            "motivo": "El fragmento introduce la forma de estructurar una aplicación grande en varios archivos mediante la herramienta de FastAPI (APIRouter), aunque no muestra los pasos concretos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo menciona de pasada que la estructura de aplicaciones grandes en varios archivos se explica en otra sección, sin dar información sobre cómo dividirla; es una referencia tangencial al tema de dependencias."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre streaming de datos (strings, archivos binarios, video y audio) y no menciona cómo dividir una aplicación grande en múltiples archivos."
+          },
+          {
+            "util": true,
+            "motivo": "Muestra la estructura de archivos de una aplicación grande dividida en paquetes y módulos, y explica cómo importar código entre archivos, lo que responde directamente a cómo dividirla en varios archivos."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre el parámetro UploadFile para subir archivos, sin relación con cómo dividir una aplicación grande en múltiples archivos."
+          }
+        ]
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Run the app"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 0.5,
+        "precision_juez": 0.2,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre autenticación con OAuth2 entre frontend y backend en distintos dominios, pero no menciona CORS ni cómo configurar el middleware para permitir orígenes cruzados, que es lo que resuelve el bloqueo del navegador."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica el mecanismo CORS (preflight OPTIONS y lista de orígenes permitidos en el backend), que es directamente relevante para saber qué configurar, aunque no muestra el código de CORSMiddleware."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata de configurar OpenTelemetry para enviar telemetría a un servicio de monitoreo, no de CORS ni de permitir peticiones desde otro dominio del frontend React."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento solo define CORS y el escenario de origen distinto, pero no indica qué configurar (como CORSMiddleware o allow_origins), así que no ayuda a responder la pregunta."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre ejecutar la app y ver trazas de OpenTelemetry; no menciona CORS ni configuración de orígenes permitidos para un frontend en otro dominio."
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 0.5,
+        "precision_juez": 0.4,
+        "juez": [
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre tareas en segundo plano tras la respuesta, no sobre código de arranque y apagado del servidor (lifespan/eventos startup y shutdown)."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica los eventos de lifespan que se ejecutan una vez al arrancar y otra al apagar la aplicación, que es exactamente lo que pregunta el usuario."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre middleware que se ejecuta antes y después de cada request/response, no sobre código que corre una vez al arrancar o detener el servidor (lifespan events)."
+          },
+          {
+            "util": true,
+            "motivo": "El fragmento explica el evento 'startup' para ejecutar código antes de que la aplicación arranque, lo que responde parcialmente la pregunta, aunque no cubre el código de cierre (shutdown) ni menciona el lifespan como método preferido."
+          },
+          {
+            "util": false,
+            "motivo": "El fragmento trata sobre pasar configuraciones como variables de entorno al ejecutar el servidor, no sobre lifespan ni código de arranque y apagado (startup/shutdown)."
+          }
+        ]
+      }
+    ]
+  }
+}

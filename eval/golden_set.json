@@ -1,0 +1,76 @@
+[
+  {
+    "id": "q01",
+    "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+    "documento_id_esperado": "tutorial/security/first-steps.md",
+    "documentos_relevantes": ["tutorial/security/first-steps.md"],
+    "tipo": "termino_exacto"
+  },
+  {
+    "id": "q02",
+    "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+    "documento_id_esperado": "tutorial/background-tasks.md",
+    "documentos_relevantes": ["tutorial/background-tasks.md"],
+    "tipo": "termino_exacto"
+  },
+  {
+    "id": "q03",
+    "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+    "documento_id_esperado": "tutorial/handling-errors.md",
+    "documentos_relevantes": ["tutorial/handling-errors.md"],
+    "tipo": "termino_exacto"
+  },
+  {
+    "id": "q04",
+    "pregunta": "What advantages does UploadFile have over bytes?",
+    "documento_id_esperado": "tutorial/request-files.md",
+    "documentos_relevantes": ["tutorial/request-files.md"],
+    "tipo": "termino_exacto"
+  },
+  {
+    "id": "q05",
+    "pregunta": "How do I validate the body of a request?",
+    "documento_id_esperado": "tutorial/body.md",
+    "documentos_relevantes": ["tutorial/body.md", "tutorial/body-fields.md", "tutorial/body-nested-models.md"],
+    "tipo": "conceptual"
+  },
+  {
+    "id": "q06",
+    "pregunta": "How do I declare a dependency for a path operation?",
+    "documento_id_esperado": "tutorial/dependencies/index.md",
+    "documentos_relevantes": [
+      "tutorial/dependencies/index.md",
+      "tutorial/dependencies/classes-as-dependencies.md",
+      "tutorial/dependencies/sub-dependencies.md"
+    ],
+    "tipo": "conceptual"
+  },
+  {
+    "id": "q07",
+    "pregunta": "How can I write tests for my FastAPI application?",
+    "documento_id_esperado": "tutorial/testing.md",
+    "documentos_relevantes": ["tutorial/testing.md", "advanced/async-tests.md"],
+    "tipo": "conceptual"
+  },
+  {
+    "id": "q08",
+    "pregunta": "How do I split a large application into multiple files?",
+    "documento_id_esperado": "tutorial/bigger-applications.md",
+    "documentos_relevantes": ["tutorial/bigger-applications.md"],
+    "tipo": "conceptual"
+  },
+  {
+    "id": "q09",
+    "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+    "documento_id_esperado": "tutorial/cors.md",
+    "documentos_relevantes": ["tutorial/cors.md"],
+    "tipo": "parafraseada"
+  },
+  {
+    "id": "q10",
+    "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+    "documento_id_esperado": "advanced/events.md",
+    "documentos_relevantes": ["advanced/events.md"],
+    "tipo": "parafraseada"
+  }
+]
