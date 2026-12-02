@@ -1,8 +1,8 @@
 """Pipeline de ingesta: .md -> limpieza -> chunks -> embeddings -> Pinecone.
 
 Uso:
-    python -m src.ingest            # sube los vectores (omite si el namespace ya tiene)
-    python -m src.ingest --reindex  # borra el namespace y vuelve a subir todo
+    python -m src.ingest            # sincroniza: sube solo lo nuevo o modificado y borra lo que ya no está
+    python -m src.ingest --reindex  # borra el namespace y vuelve a embeber todo
     python -m src.ingest --dry-run  # solo limpia, divide y escribe corpus.jsonl (sin APIs)
 
 Siempre escribe `artifacts/corpus.jsonl`: BM25 necesita el corpus completo en
@@ -17,7 +17,8 @@ import logging
 import re
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, TypeVar
@@ -31,7 +32,9 @@ from src.schemas import Chunk, ChunkMetadata
 
 logger = logging.getLogger(__name__)
 
-BATCH_SIZE = 100
+BATCH_SIZE = 100     # chunks por llamada a embeddings + upsert
+FETCH_BATCH = 100    # IDs por llamada a fetch
+DELETE_BATCH = 1000  # máximo de IDs por llamada a delete
 MAX_INTENTOS = 4
 T = TypeVar("T")
 
@@ -125,6 +128,13 @@ def chunk_id(source: str, chunk_index: int) -> str:
     return hashlib.sha256(f"{source}#{chunk_index}".encode()).hexdigest()
 
 
+def hash_contenido(meta: ChunkMetadata) -> str:
+    """Huella de lo que importa de un chunk: texto + metadatos estables.
+    Excluye la fecha de ingesta (cambia en cada corrida) y el propio hash."""
+    estable = meta.model_dump(exclude={"ingested_at", "ingested_ts", "content_hash"})
+    return hashlib.sha256(json.dumps(estable, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def crear_chunks(docs_dir: Path = DOCS_DIR) -> tuple[list[Chunk], int]:
     """Devuelve (chunks válidos, cantidad de archivos procesados)."""
     por_headers, por_tokens = _crear_splitters()
@@ -154,26 +164,24 @@ def crear_chunks(docs_dir: Path = DOCS_DIR) -> tuple[list[Chunk], int]:
                     descartados += 1
                     continue
                 try:
-                    chunks.append(Chunk(
-                        id=chunk_id(source, chunk_index),
+                    metadata = ChunkMetadata(
+                        # El texto va en los metadatos: Pinecone lo devuelve en
+                        # cada match y no hace falta otra base de datos.
                         text=contenido,
-                        metadata=ChunkMetadata(
-                            # El texto va en los metadatos: Pinecone lo devuelve en
-                            # cada match y no hace falta otra base de datos.
-                            text=contenido,
-                            source=source,
-                            url=_url_publica(source),
-                            # "página" aplica a PDFs; en Markdown su equivalente
-                            # es la sección + chunk_index.
-                            section=section,
-                            category=Path(source).parts[0],
-                            tags=_tags(source, headers),
-                            chunk_index=chunk_index,
-                            token_count=tokens,
-                            ingested_at=ahora.isoformat(timespec="seconds"),
-                            ingested_ts=ahora.timestamp(),
-                        ),
-                    ))
+                        source=source,
+                        url=_url_publica(source),
+                        # "página" aplica a PDFs; en Markdown su equivalente
+                        # es la sección + chunk_index.
+                        section=section,
+                        category=Path(source).parts[0],
+                        tags=_tags(source, headers),
+                        chunk_index=chunk_index,
+                        token_count=tokens,
+                        ingested_at=ahora.isoformat(timespec="seconds"),
+                        ingested_ts=ahora.timestamp(),
+                    )
+                    metadata.content_hash = hash_contenido(metadata)
+                    chunks.append(Chunk(id=chunk_id(source, chunk_index), text=contenido, metadata=metadata))
                     chunk_index += 1
                 except ValidationError as e:
                     descartados += 1
@@ -223,27 +231,47 @@ def con_reintentos(fn: Callable[[], T], descripcion: str) -> T:
     raise RuntimeError("inalcanzable")
 
 
+def _lotes(items: list[T], tamano: int) -> Iterable[tuple[int, list[T]]]:
+    """(número de lote desde 1, lote)."""
+    for inicio in range(0, len(items), tamano):
+        yield inicio // tamano + 1, items[inicio:inicio + tamano]
+
+
 def _vectores_en_namespace(index: Any, namespace: str) -> int:
     stats = con_reintentos(index.describe_index_stats, "describe_index_stats")
     resumen = (stats.namespaces or {}).get(namespace)
     return resumen.vector_count if resumen else 0
 
 
-def subir_chunks(index: Any, chunks: list[Chunk], embeddings: Any, namespace: str) -> int:
+def subir_chunks(
+    index: Any,
+    chunks: list[Chunk],
+    embeddings: Any,
+    namespace: str,
+    vectores_previos: dict[str, list[float]] | None = None,
+) -> tuple[int, list[str]]:
+    """Sube los chunks por lotes. Devuelve (subidos, IDs de los lotes que fallaron).
+
+    `vectores_previos` (id -> embedding ya guardado en Pinecone) permite
+    reescribir los metadatos de un chunk cuyo texto no cambió sin pagar de
+    nuevo el embedding: solo se embeben los chunks que no están ahí.
+    """
+    previos = vectores_previos or {}
     subidos = 0
     fallidos: list[dict] = []
-    for inicio in range(0, len(chunks), BATCH_SIZE):
-        lote = chunks[inicio:inicio + BATCH_SIZE]
-        nro = inicio // BATCH_SIZE + 1
+    for nro, lote in _lotes(chunks, BATCH_SIZE):
         try:
-            vectores_emb = con_reintentos(lambda: embeddings.embed_documents([c.text for c in lote]), f"Embeddings lote {nro}")
-            vectores = [
-                {"id": c.id, "values": v, "metadata": c.metadata.model_dump()}
-                for c, v in zip(lote, vectores_emb, strict=True)
-            ]
+            a_embeber = [c for c in lote if c.id not in previos]
+            valores = {c.id: previos[c.id] for c in lote if c.id in previos}
+            if a_embeber:
+                nuevos = con_reintentos(lambda: embeddings.embed_documents([c.text for c in a_embeber]),
+                                        f"Embeddings lote {nro}")
+                valores.update(zip([c.id for c in a_embeber], nuevos, strict=True))
+            vectores = [{"id": c.id, "values": valores[c.id], "metadata": c.metadata.model_dump()} for c in lote]
             con_reintentos(lambda: index.upsert(vectors=vectores, namespace=namespace), f"Upsert lote {nro}")
             subidos += len(lote)
-            logger.info("Lote %d: %d vectores subidos (%d/%d).", nro, len(lote), subidos, len(chunks))
+            logger.info("Lote %d: %d vectores subidos, %d embebidos (%d/%d).",
+                        nro, len(lote), len(a_embeber), subidos, len(chunks))
         except Exception as e:  # noqa: BLE001 - un lote fallido no frena a los demás
             logger.error("Lote %d falló definitivamente (%s: %s).", nro, type(e).__name__, e)
             fallidos.append({"lote": nro, "error": f"{type(e).__name__}: {e}", "ids": [c.id for c in lote]})
@@ -254,16 +282,114 @@ def subir_chunks(index: Any, chunks: list[Chunk], embeddings: Any, namespace: st
     else:
         # Si una corrida anterior había fallado, su archivo ya no describe el estado actual.
         FAILED_BATCHES_PATH.unlink(missing_ok=True)
-    return subidos
+    return subidos, [i for f in fallidos for i in f["ids"]]
+
+
+# ---------------------------------------------------------------------------
+# 4. Sincronización incremental (sin --reindex)
+# ---------------------------------------------------------------------------
+# Pinecone es la fuente de verdad: se listan los IDs del namespace, se leen sus
+# metadatos y se comparan con los chunks recién generados. Así no hace falta un
+# archivo de estado local que pueda quedar desactualizado (ej. si se ingestó
+# desde otra máquina o una corrida anterior falló a mitad de camino).
+@dataclass
+class VectorGuardado:
+    metadata: dict
+    values: list[float]
+
+
+@dataclass
+class PlanSync:
+    nuevos: list[Chunk] = field(default_factory=list)          # el ID no está en Pinecone
+    modificados: list[Chunk] = field(default_factory=list)     # el texto cambió: hay que re-embeber
+    solo_metadatos: list[Chunk] = field(default_factory=list)  # mismo texto: se reutiliza el vector
+    sin_cambios: list[Chunk] = field(default_factory=list)
+    a_borrar: list[str] = field(default_factory=list)          # IDs que ya no existen en el corpus
+
+    @property
+    def a_subir(self) -> list[Chunk]:
+        return self.nuevos + self.modificados + self.solo_metadatos
+
+
+def planificar_sync(chunks: list[Chunk], guardados: dict[str, dict]) -> PlanSync:
+    """Compara los chunks actuales con los metadatos guardados (id -> metadata).
+    Función pura, sin APIs: por eso se puede testear sola."""
+    plan = PlanSync()
+    for c in chunks:
+        previo = guardados.get(c.id)
+        if previo is None:
+            plan.nuevos.append(c)
+        elif previo.get("content_hash") == c.metadata.content_hash:
+            plan.sin_cambios.append(c)
+        elif previo.get("text") == c.text:
+            # Cambiaron solo los metadatos (o el vector es de antes de que
+            # existiera content_hash): el embedding guardado sigue sirviendo.
+            plan.solo_metadatos.append(c)
+        else:
+            plan.modificados.append(c)
+    actuales = {c.id for c in chunks}
+    plan.a_borrar = sorted(i for i in guardados if i not in actuales)
+    return plan
+
+
+def leer_namespace(index: Any, namespace: str) -> dict[str, VectorGuardado]:
+    """Todos los vectores del namespace (id -> metadatos + valores)."""
+    paginas = con_reintentos(lambda: list(index.list(namespace=namespace)), "list")
+    ids = [item.id for pagina in paginas for item in pagina.vectors]
+    guardados: dict[str, VectorGuardado] = {}
+    for nro, lote in _lotes(ids, FETCH_BATCH):
+        respuesta = con_reintentos(lambda: index.fetch(ids=lote, namespace=namespace), f"fetch lote {nro}")
+        for vid, v in respuesta.vectors.items():
+            guardados[vid] = VectorGuardado(metadata=dict(v.metadata or {}), values=list(v.values))
+    return guardados
+
+
+@dataclass
+class ResultadoSync:
+    plan: PlanSync
+    subidos: int
+    borrados: int
+    fallidos: list[str]
+
+    @property
+    def embebidos(self) -> int:
+        return len(self.plan.nuevos) + len(self.plan.modificados)
+
+
+def sincronizar(index: Any, chunks: list[Chunk], namespace: str,
+                crear_embeddings: Callable[[], Any]) -> ResultadoSync:
+    guardados = leer_namespace(index, namespace)
+    plan = planificar_sync(chunks, {i: v.metadata for i, v in guardados.items()})
+    logger.info("Plan: %d nuevos, %d modificados, %d solo metadatos, %d sin cambios, %d a borrar.",
+                len(plan.nuevos), len(plan.modificados), len(plan.solo_metadatos),
+                len(plan.sin_cambios), len(plan.a_borrar))
+
+    subidos, fallidos = 0, []
+    if plan.a_subir:
+        # El cliente de embeddings se crea solo si hay texto nuevo: una
+        # sincronización sin cambios de texto no necesita la key del proveedor.
+        embeddings = crear_embeddings() if plan.nuevos or plan.modificados else None
+        previos = {c.id: guardados[c.id].values for c in plan.solo_metadatos}
+        subidos, fallidos = subir_chunks(index, plan.a_subir, embeddings, namespace, previos)
+
+    # Se borra DESPUÉS de subir: si la subida falla, el índice conserva la
+    # versión vieja en lugar de quedar con huecos.
+    borrados = 0
+    for nro, lote in _lotes(plan.a_borrar, DELETE_BATCH):
+        con_reintentos(lambda: index.delete(ids=lote, namespace=namespace), f"delete lote {nro}")
+        borrados += len(lote)
+    if borrados:
+        logger.info("%d vectores huérfanos borrados.", borrados)
+    return ResultadoSync(plan=plan, subidos=subidos, borrados=borrados, fallidos=fallidos)
 
 
 def _esperar_stats(index: Any, namespace: str, esperados: int) -> int:
     # Las estadísticas de Pinecone son "eventualmente consistentes": justo
-    # después del upsert pueden mostrar menos vectores. Consultamos varias veces.
+    # después del upsert o del delete pueden mostrar otro número. Consultamos varias veces.
     cantidad = 0
     for _ in range(10):
         cantidad = _vectores_en_namespace(index, namespace)
-        if cantidad >= esperados:
+        if cantidad == esperados:
             break
         time.sleep(3)
     return cantidad
@@ -279,7 +405,7 @@ def run(dry_run: bool = False, reindex: bool = False) -> int:
         return 1
     guardar_corpus(chunks)
     promedio = sum(c.metadata.token_count for c in chunks) / len(chunks)
-    subidos = 0
+    resumen: list[tuple[str, int]] = []
 
     if dry_run:
         logger.info("--dry-run: no se llama a ninguna API.")
@@ -296,25 +422,38 @@ def run(dry_run: bool = False, reindex: bool = False) -> int:
         # resultados sin sentido. Además los namespaces aíslan los datos: se
         # puede borrar o reindexar uno sin tocar el otro.
         namespace = settings.namespace
-        existentes = _vectores_en_namespace(index, namespace)
 
-        if existentes and not reindex:
-            logger.info("El namespace '%s' ya tiene %d vectores: se omite la subida (usa --reindex).", namespace, existentes)
-        else:
+        if reindex:
+            # Necesario al cambiar CHUNK_SIZE o el modelo de embeddings: todos
+            # los vectores quedan obsoletos aunque el texto sea el mismo.
+            existentes = _vectores_en_namespace(index, namespace)
             if existentes:
-                # Borramos primero: si el nuevo chunking genera menos chunks, los
-                # IDs sobrantes quedarían huérfanos.
                 logger.info("--reindex: borrando %d vectores del namespace '%s'.", existentes, namespace)
                 con_reintentos(lambda: index.delete(delete_all=True, namespace=namespace), "delete")
-            subidos = subir_chunks(index, chunks, get_embeddings(), namespace)
-            total = _esperar_stats(index, namespace, subidos)
-            logger.info("describe_index_stats: el namespace '%s' tiene %d vectores.", namespace, total)
+            subidos, fallidos = subir_chunks(index, chunks, get_embeddings(), namespace)
+            esperados = len(chunks) - len(fallidos)
+            resumen = [("Vectores subidos", subidos), ("Fallidos", len(fallidos))]
+        else:
+            r = sincronizar(index, chunks, namespace, get_embeddings)
+            # Un chunk nuevo que falló no está en Pinecone; uno modificado que
+            # falló conserva su versión vieja. La próxima corrida los reintenta.
+            nuevos_fallidos = {c.id for c in r.plan.nuevos} & set(r.fallidos)
+            esperados = len(chunks) - len(nuevos_fallidos)
+            resumen = [
+                ("Nuevos", len(r.plan.nuevos)), ("Modificados", len(r.plan.modificados)),
+                ("Solo metadatos", len(r.plan.solo_metadatos)), ("Sin cambios", len(r.plan.sin_cambios)),
+                ("Borrados", r.borrados), ("Embebidos", r.embebidos), ("Fallidos", len(r.fallidos)),
+            ]
+        total = _esperar_stats(index, namespace, esperados)
+        logger.info("describe_index_stats: el namespace '%s' tiene %d vectores (esperados: %d).",
+                    namespace, total, esperados)
 
     logger.info("=" * 60)
     logger.info("Archivos procesados: %d", archivos)
     logger.info("Chunks creados:      %d", len(chunks))
     logger.info("Tokens promedio:     %.1f", promedio)
-    logger.info("Vectores subidos:    %d", subidos)
+    for nombre, valor in resumen:
+        logger.info("%-20s %d", nombre + ":", valor)
     return 0
 
 
@@ -322,7 +461,8 @@ def main() -> int:
     setup_logging()
     parser = argparse.ArgumentParser(description="Ingesta de la doc de FastAPI en Pinecone.")
     parser.add_argument("--dry-run", action="store_true", help="limpia y divide sin llamar a ninguna API")
-    parser.add_argument("--reindex", action="store_true", help="reingesta aunque el namespace ya tenga vectores")
+    parser.add_argument("--reindex", action="store_true",
+                        help="borra el namespace y vuelve a embeber todo (al cambiar CHUNK_SIZE o el modelo)")
     args = parser.parse_args()
     ARTIFACTS_DIR.mkdir(exist_ok=True)
     try:

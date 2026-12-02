@@ -27,6 +27,10 @@ class ChunkMetadata(BaseModel):
     # Timestamp numérico: los filtros $gt/$lt de Pinecone solo aceptan números,
     # así que para filtrar por fecha ("ingestado después de X") se usa este campo.
     ingested_ts: float
+    # Huella del contenido (texto + metadatos estables, sin las fechas). La
+    # ingesta incremental la compara con la guardada en Pinecone para saber
+    # qué chunks cambiaron. Ver src/ingest.py: hash_contenido.
+    content_hash: str = ""
 
     @model_validator(mode="after")
     def _limite_de_tamano(self) -> "ChunkMetadata":
