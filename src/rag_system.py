@@ -121,34 +121,50 @@ def _formatear_contexto(docs: list[Document]) -> str:
 
 
 class RAGSystem:
-    def __init__(self, namespace: str | None = None, k: int = 5, weights: tuple[float, float] = (0.5, 0.5)):
+    def __init__(
+        self,
+        namespace: str | None = None,
+        k: int = 5,
+        weights: tuple[float, float] | None = None,
+        docs: list[Document] | None = None,
+        vector: BaseRetriever | None = None,
+        fetch_k: int | None = None,
+    ):
+        """`weights` = (peso BM25, peso vectorial); por defecto, BM25_WEIGHT del .env.
+        `docs` y `vector` permiten inyectar el corpus y el recuperador vectorial
+        (los tests los usan para no depender de archivos ni de Pinecone).
+        `fetch_k`: candidatos que aporta CADA recuperador antes de fusionar (por
+        defecto FETCH_K del .env; si es 0, igual a k). El resultado final siempre
+        se corta en k."""
         self.k = k
-        self.weights = list(weights)
+        self.fetch_k = max(fetch_k or settings.fetch_k or k, k)
+        self.weights = list(weights or settings.hybrid_weights)
         # Por defecto, el namespace del proveedor de embeddings ACTIVO: consultar
         # con un modelo distinto al de la ingesta compararía vectores de
         # espacios diferentes y los resultados no tendrían sentido.
         self.namespace = namespace or settings.namespace
 
-        self.bm25 = BM25Retriever.from_documents(cargar_corpus(), k=k, preprocess_func=preprocesar_bm25)
+        self.bm25 = BM25Retriever.from_documents(docs or cargar_corpus(), k=self.fetch_k, preprocess_func=preprocesar_bm25)
         logger.info("BM25 listo con %d chunks.", len(self.bm25.docs))
 
         # El recuperador vectorial y el LLM se crean recién cuando se usan: así
         # el modo "bm25" funciona sin API keys ni conexión a Pinecone.
-        self._vector: PineconeRetriever | None = None
+        self._vector: BaseRetriever | None = vector
         self._ensemble: EnsembleRetriever | None = None
         self._llm = None
         # True si alguna consulta "hybrid" tuvo que seguir solo con BM25.
         self.degradado = False
 
     # -- componentes perezosos ------------------------------------------------
-    def _get_vector(self) -> PineconeRetriever:
+    def _get_vector(self) -> BaseRetriever:
         if self._vector is None:
             from src.providers import get_embeddings
             from src.setup_index import get_pinecone
 
             pc = get_pinecone()
             self._vector = PineconeRetriever(
-                index=pc.index(name=settings.index_name), embeddings=get_embeddings(), namespace=self.namespace, k=self.k
+                index=pc.index(name=settings.index_name), embeddings=get_embeddings(), namespace=self.namespace,
+                k=self.fetch_k,
             )
         return self._vector
 
@@ -192,6 +208,28 @@ class RAGSystem:
         else:
             raise ValueError(f"Modo desconocido: {mode!r}. Usa hybrid, vector o bm25.")
         return self._top_k_unicos(docs)
+
+    async def recuperar_listas(self, query: str) -> tuple[list[Document], list[Document]]:
+        """Las dos listas de candidatos (fetch_k cada una) SIN fusionar.
+        Lanza RetrievalError si Pinecone falla."""
+        bm25_docs = await self.bm25.ainvoke(query)
+        try:
+            vector_docs = await self._get_vector().ainvoke(query)
+        except Exception as e:  # noqa: BLE001
+            raise RetrievalError(f"Pinecone no disponible: {type(e).__name__}: {e}") from e
+        return bm25_docs, vector_docs
+
+    def fusionar(self, bm25_docs: list[Document], vector_docs: list[Document],
+                 weights: tuple[float, float]) -> list[Document]:
+        """Fusiona dos rankings ya recuperados con la MISMA RRF del EnsembleRetriever.
+
+        Sirve para comparar pesos sin repetir búsquedas: evaluate.py recupera
+        una vez por modo y prueba todos los pesos sobre esas listas (sin gastar
+        más llamadas de embeddings). Equivale a `retrieve(query, "hybrid")`
+        con esos pesos.
+        """
+        ensemble = EnsembleRetriever(retrievers=[self.bm25, self.bm25], weights=list(weights))
+        return self._top_k_unicos(ensemble.weighted_reciprocal_rank([bm25_docs, vector_docs]))
 
     def _top_k_unicos(self, docs: list[Document]) -> list[Document]:
         vistos, unicos = set(), []

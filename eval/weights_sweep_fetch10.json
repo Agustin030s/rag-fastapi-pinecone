@@ -1,0 +1,4054 @@
+{
+  "fecha": "2026-12-02T14:56:34+00:00",
+  "config": {
+    "k": 5,
+    "fetch_k": 10,
+    "index_name": "rag-fastapi",
+    "namespace": "fastapi-docs-voyage",
+    "embedding_provider": "voyage",
+    "nota": "Clave = peso de BM25; el vectorial es 1 - peso. Misma RRF (c=60) que EnsembleRetriever."
+  },
+  "resumen": {
+    "0.0": {
+      "recall": 1.0,
+      "recall_clasico": 0.9,
+      "precision_golden": 0.72,
+      "mrr": 0.8533333333333333
+    },
+    "0.1": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.7,
+      "mrr": 0.85
+    },
+    "0.2": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.72,
+      "mrr": 0.85
+    },
+    "0.3": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.72,
+      "mrr": 0.85
+    },
+    "0.4": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.7,
+      "mrr": 0.85
+    },
+    "0.5": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.64,
+      "mrr": 0.8333333333333334
+    },
+    "0.6": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.6,
+      "mrr": 0.85
+    },
+    "0.7": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.6,
+      "mrr": 0.85
+    },
+    "0.8": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.58,
+      "mrr": 0.85
+    },
+    "0.9": {
+      "recall": 0.9,
+      "recall_clasico": 0.8333333333333334,
+      "precision_golden": 0.5599999999999999,
+      "mrr": 0.85
+    },
+    "1.0": {
+      "recall": 0.7,
+      "recall_clasico": 0.6333333333333333,
+      "precision_golden": 0.36,
+      "mrr": 0.5666666666666667
+    }
+  },
+  "resumen_por_tipo": {
+    "0.0": {
+      "conceptual": {
+        "recall": 1.0,
+        "mrr": 0.6333333333333333
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.1": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.2": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.3": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.4": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.5": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.5833333333333334
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.6": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.7": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.8": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "0.9": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.625
+      },
+      "parafraseada": {
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    },
+    "1.0": {
+      "conceptual": {
+        "recall": 0.75,
+        "mrr": 0.41666666666666663
+      },
+      "parafraseada": {
+        "recall": 0.0,
+        "mrr": 0.0
+      },
+      "termino_exacto": {
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "preguntas": {
+    "0.0": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Create a task function"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/path-operation-configuration.md",
+            "section": "Path Operation Configuration > Response Status Code"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "advanced/json-base64-bytes.md",
+            "section": "JSON with Bytes as Base64 > Base64 vs Files"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/strict-content-type.md",
+            "section": "Strict Content-Type Checking"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-fields.md",
+            "section": "Body - Fields"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.6666666666666666,
+        "precision_golden": 0.4,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Add dependencies to the path operation decorator"
+          },
+          {
+            "source": "tutorial/dependencies/sub-dependencies.md",
+            "section": "Sub-dependencies > Use the dependency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.2,
+        "mrr": 0.2
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Testing: extended example > Extended FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Lifespan"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "0.1": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          },
+          {
+            "source": "advanced/strict-content-type.md",
+            "section": "Strict Content-Type Checking"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.4,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > An example file structure"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "0.2": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > Dependencies"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "0.3": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > Dependencies"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "0.4": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > JWT token with scopes"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Return the token"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Wildcards"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Origin"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup and shutdown together"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated)"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      }
+    ],
+    "0.5": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Alternative Events (deprecated) > startup event"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      }
+    ],
+    "0.6": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 1.0
+      }
+    ],
+    "0.7": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Define File Parameters"
+          },
+          {
+            "source": "advanced/request-body-limits.md",
+            "section": "Request Body Limits > What counts toward the limit?"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 1.0
+      }
+    ],
+    "0.8": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "advanced/request-body-limits.md",
+            "section": "Request Body Limits > What counts toward the limit?"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > APIRouter"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 1.0
+      }
+    ],
+    "0.9": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > The password flow"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Using BackgroundTasks"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Override the default exception handlers > Use the RequestValidationError body"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "advanced/request-body-limits.md",
+            "section": "Request Body Limits > What counts toward the limit?"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Without Pydantic"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.6,
+        "mrr": 0.5
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/security/get-current-user.md",
+            "section": "Get Current User > Create a get_current_user dependency"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Separating tests > FastAPI app file"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files > The main FastAPI"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+            "section": "Dependencies in path operation decorators > Dependencies for a group of path operations"
+          },
+          {
+            "source": "advanced/stream-data.md",
+            "section": "Stream Data > Use Cases"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing) > Use CORSMiddleware"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "tutorial/cors.md",
+            "section": "CORS (Cross-Origin Resource Sharing)"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/events.md",
+            "section": "Lifespan Events > Use Case"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 1.0
+      }
+    ],
+    "1.0": [
+      {
+        "id": "q01",
+        "tipo": "termino_exacto",
+        "pregunta": "What is the tokenUrl parameter of OAuth2PasswordBearer used for?",
+        "documentos_relevantes": [
+          "tutorial/security/first-steps.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer"
+          },
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps > FastAPI's OAuth2PasswordBearer > Use it"
+          },
+          {
+            "source": "tutorial/security/simple-oauth2.md",
+            "section": "Simple OAuth2 with Password and Bearer > Code to get the username and password > OAuth2PasswordRequestForm"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path + query parameters"
+          },
+          {
+            "source": "advanced/custom-response.md",
+            "section": "Custom Response - HTML, Stream, File, others > Available responses > RedirectResponse"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q02",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I use BackgroundTasks and add_task to send an email notification?",
+        "documentos_relevantes": [
+          "tutorial/background-tasks.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Add the background task"
+          },
+          {
+            "source": "tutorial/request-form-models.md",
+            "section": "Form Models > Combine Unions of Form Models"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Caveat"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q03",
+        "tipo": "termino_exacto",
+        "pregunta": "How do I raise an HTTPException with status_code 404 and a custom detail?",
+        "documentos_relevantes": [
+          "tutorial/handling-errors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > Raise an HTTPException in your code"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and HTTPException"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Dependencies with yield and except > Always raise in Dependencies with yield and except"
+          },
+          {
+            "source": "tutorial/handling-errors.md",
+            "section": "Handling Errors > Use HTTPException > The resulting response"
+          },
+          {
+            "source": "advanced/additional-responses.md",
+            "section": "Additional Responses in OpenAPI > Combining information"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.4,
+        "mrr": 1.0
+      },
+      {
+        "id": "q04",
+        "tipo": "termino_exacto",
+        "pregunta": "What advantages does UploadFile have over bytes?",
+        "documentos_relevantes": [
+          "tutorial/request-files.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > Multiple File Uploads"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile > UploadFile"
+          },
+          {
+            "source": "advanced/request-body-limits.md",
+            "section": "Request Body Limits > What counts toward the limit?"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.6,
+        "mrr": 1.0
+      },
+      {
+        "id": "q05",
+        "tipo": "conceptual",
+        "pregunta": "How do I validate the body of a request?",
+        "documentos_relevantes": [
+          "tutorial/body.md",
+          "tutorial/body-fields.md",
+          "tutorial/body-nested-models.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Recap"
+          },
+          {
+            "source": "advanced/path-operation-advanced-configuration.md",
+            "section": "Path Operation Advanced Configuration > OpenAPI Extra > Custom OpenAPI path operation schema"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Results"
+          },
+          {
+            "source": "tutorial/body-multiple-params.md",
+            "section": "Body - Multiple Parameters > Singular values in body"
+          },
+          {
+            "source": "tutorial/body.md",
+            "section": "Request Body > Request body + path parameters"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 0.3333333333333333,
+        "precision_golden": 0.4,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "q06",
+        "tipo": "conceptual",
+        "pregunta": "How do I declare a dependency for a path operation?",
+        "documentos_relevantes": [
+          "tutorial/dependencies/index.md",
+          "tutorial/dependencies/classes-as-dependencies.md",
+          "tutorial/dependencies/sub-dependencies.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > Dependency tree and scopes"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope > scope for sub-dependencies"
+          },
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks > Dependency Injection"
+          },
+          {
+            "source": "advanced/security/oauth2-scopes.md",
+            "section": "OAuth2 scopes > More details about SecurityScopes"
+          },
+          {
+            "source": "tutorial/dependencies/dependencies-with-yield.md",
+            "section": "Dependencies with yield > Early exit and scope"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q07",
+        "tipo": "conceptual",
+        "pregunta": "How can I write tests for my FastAPI application?",
+        "documentos_relevantes": [
+          "tutorial/testing.md",
+          "advanced/async-tests.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests"
+          },
+          {
+            "source": "tutorial/testing.md",
+            "section": "Testing > Using TestClient"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > HTTPX"
+          },
+          {
+            "source": "advanced/async-tests.md",
+            "section": "Async Tests > Other Asynchronous Function Calls"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Run the app"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.8,
+        "mrr": 1.0
+      },
+      {
+        "id": "q08",
+        "tipo": "conceptual",
+        "pregunta": "How do I split a large application into multiple files?",
+        "documentos_relevantes": [
+          "tutorial/bigger-applications.md"
+        ],
+        "top_k": [
+          {
+            "source": "advanced/stream-data.md",
+            "section": "Stream Data > Use Cases"
+          },
+          {
+            "source": "tutorial/request-files.md",
+            "section": "Request Files > File Parameters with UploadFile"
+          },
+          {
+            "source": "tutorial/bigger-applications.md",
+            "section": "Bigger Applications - Multiple Files"
+          },
+          {
+            "source": "tutorial/request-forms-and-files.md",
+            "section": "Request Forms and Files > Define File and Form parameters"
+          },
+          {
+            "source": "tutorial/dependencies/global-dependencies.md",
+            "section": "Global Dependencies > Dependencies for groups of path operations"
+          }
+        ],
+        "recall": 1.0,
+        "recall_clasico": 1.0,
+        "precision_golden": 0.2,
+        "mrr": 0.3333333333333333
+      },
+      {
+        "id": "q09",
+        "tipo": "parafraseada",
+        "pregunta": "My React site hosted on another domain gets blocked by the browser when it calls my backend. What should I configure?",
+        "documentos_relevantes": [
+          "tutorial/cors.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/security/first-steps.md",
+            "section": "Security - First Steps"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Other monitoring services"
+          },
+          {
+            "source": "advanced/opentelemetry.md",
+            "section": "OpenTelemetry > Run the app"
+          },
+          {
+            "source": "tutorial/first-steps.md",
+            "section": "First Steps > Configure the app entrypoint in pyproject.toml"
+          },
+          {
+            "source": "advanced/templates.md",
+            "section": "Templates > Writing templates > URL paths in templates"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      },
+      {
+        "id": "q10",
+        "tipo": "parafraseada",
+        "pregunta": "Where do I put code that must run a single time when the server boots, and again right before it stops?",
+        "documentos_relevantes": [
+          "advanced/events.md"
+        ],
+        "top_k": [
+          {
+            "source": "tutorial/background-tasks.md",
+            "section": "Background Tasks"
+          },
+          {
+            "source": "tutorial/middleware.md",
+            "section": "Middleware > Create a middleware > Before and after the response"
+          },
+          {
+            "source": "advanced/settings.md",
+            "section": "Settings and Environment Variables > Pydantic Settings > Run the server"
+          },
+          {
+            "source": "advanced/advanced-dependencies.md",
+            "section": "Advanced Dependencies > Limit dependency concurrency"
+          },
+          {
+            "source": "advanced/security/http-basic-auth.md",
+            "section": "HTTP Basic Auth > Check the username > Timing Attacks"
+          }
+        ],
+        "recall": 0.0,
+        "recall_clasico": 0.0,
+        "precision_golden": 0.0,
+        "mrr": 0.0
+      }
+    ]
+  }
+}

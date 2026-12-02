@@ -35,6 +35,14 @@ def _int(nombre: str, defecto: int) -> int:
         raise ValueError(f"La variable {nombre} debe ser un entero (valor actual: {valor!r}).") from e
 
 
+def _float(nombre: str, defecto: float) -> float:
+    valor = os.getenv(nombre, "").strip()
+    try:
+        return float(valor) if valor else defecto
+    except ValueError as e:
+        raise ValueError(f"La variable {nombre} debe ser un número (valor actual: {valor!r}).") from e
+
+
 def _str(nombre: str, defecto: str) -> str:
     return (os.getenv(nombre) or defecto).strip()
 
@@ -59,10 +67,22 @@ class Settings:
     chunk_size: int = _int("CHUNK_SIZE", 600)
     chunk_overlap: int = _int("CHUNK_OVERLAP", 80)
     min_chunk_tokens: int = _int("MIN_CHUNK_TOKENS", 50)
+    # Peso de BM25 en el ensemble híbrido; el vectorial recibe 1 - BM25_WEIGHT.
+    # Elegido con `python evaluate.py --sweep-weights` (ver README).
+    bm25_weight: float = _float("BM25_WEIGHT", 0.3)
+    # Candidatos que aporta cada recuperador al ensemble (0 = igual a TOP_K).
+    fetch_k: int = _int("FETCH_K", 0)
 
     # Pinecone Serverless.
     pinecone_cloud: str = _str("PINECONE_CLOUD", "aws")
     pinecone_region: str = _str("PINECONE_REGION", "us-east-1")
+
+    @property
+    def hybrid_weights(self) -> tuple[float, float]:
+        """(peso BM25, peso vectorial), en el orden de los retrievers del ensemble."""
+        if not 0.0 <= self.bm25_weight <= 1.0:
+            raise ValueError(f"BM25_WEIGHT debe estar entre 0 y 1 (valor actual: {self.bm25_weight}).")
+        return (self.bm25_weight, round(1.0 - self.bm25_weight, 4))
 
     @property
     def namespace(self) -> str:
